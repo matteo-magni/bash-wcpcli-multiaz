@@ -1,6 +1,6 @@
 {
     "control_plane": {
-        "login_banner": "You are connected to a multi-az Supervisor",
+        "login_banner": "${LOGIN_BANNER}",
         "network": {
             "backing": {
                 "backing": "NETWORK_SEGMENT",
@@ -25,26 +25,26 @@
             },
             "services": {
                 "dns": {
-                    "search_domains": [ "${DNS_SEARCHDOMAIN}" ],
-                    "servers": [ "${DNS_SERVER}" ]
+                    "search_domains": ${DNS_SEARCHDOMAINS_JSON},
+                    "servers": ${DNS_SERVERS_JSON}
                 },
                 "ntp": {
-                    "servers": [ "${NTP_SERVER}" ]
+                    "servers": ${NTP_SERVERS_JSON}
                 }
             }
         },
         "size": "SMALL",
         "storage_policy": "${TKGStoragePolicy}"
     },
-    "name": "multi-az-supervisor0",
+    "name": "${SUPERVISOR_NAME}",
     "workloads": {
         "edge": {
             "nsx": {
                 "edge_cluster_ID": "${NSX_EDGE_CLUSTER_ID}",
                 "egress_IP_ranges": [
                     {
-                        "address": "10.70.0.32",
-                        "count": 28
+                        "address": "${NSX_EGRESS_SUBNET}",
+                        "count": ${NSX_EGRESS_COUNT}
                     }
                 ],
                 "load_balancer_size": "SMALL",
@@ -53,48 +53,48 @@
             },
             "load_balancer_address_ranges": [
                 {
-                    "address": "10.80.0.32",
-                    "count": 28
+                    "address": "${NSX_INGRESS_SUBNET}",
+                    "count": ${NSX_INGRESS_COUNT}
                 }
             ],
             "provider": "NSX"
         },
         "images": {
-           "kubernetes_content_library": "${TKGContentLibrary}"
+            "kubernetes_content_library": "${TKGContentLibrary}"
         },
         "network": {
             "ip_management": {
                 "dhcp_enabled": false,
-                "gateway_address": "10.0.0.221/24",
+
                 "ip_assignments": [ {
                     "assignee": "POD",
                     "ranges": [ {
-                        "address": "10.244.0.0",
-                        "count": 4096
+                        "address": "${NSX_NAMESPACE_SUBNET}",
+                        "count": ${NSX_NAMESPACE_COUNT}
                     } ]
                 },
                 {
                     "assignee": "SERVICE",
                     "ranges": [ {
-                        "address": "10.96.0.0",
-                        "count": 512
+                        "address": "${NSX_SERVICE_SUBNET}",
+                        "count": ${NSX_SERVICE_COUNT}
                     } ]
                 } ]
             },
             "network": "wkld0",
             "services": {
                 "dns": {
-                    "search_domains": [ "${DNS_SEARCHDOMAIN}" ],
-                    "servers": [ "${DNS_SERVER}" ]
+                    "search_domains": ${DNS_SEARCHDOMAINS_JSON},
+                    "servers": ${DNS_SERVERS_JSON}
                 },
                 "ntp": {
-                    "servers": [ "${NTP_SERVER}" ]
+                    "servers": ${NTP_SERVERS_JSON}
                 }
             },
             "network_type": "NSXT",
             "nsx": {
                 "dvs": "${NSX_DVS}",
-                "namespace_subnet_prefix": 28
+                "namespace_subnet_prefix": ${NSX_NAMESPACE_SUBNET_PREFIX}
             }
         },
         "storage": {
